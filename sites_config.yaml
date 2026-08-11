@@ -1,0 +1,450 @@
+# -*- coding: utf-8 -*-
+# 网站配置文件：所有目标网站的 URL、选择器、延迟等参数。
+# 当网站改版时只需修改此文件，不需要改动 Python 代码。
+
+sites:
+  # ═══════════════════════════════════════════════════════════
+  # 企业信息查询网站
+  # ═══════════════════════════════════════════════════════════
+
+  qcc:
+    name: "企查查"
+    url: "https://www.qcc.com"
+    profile_dir: "browser_profiles/qcc"
+    requires_login: true
+    login_indicator: ".header-login-btn"
+    login_url: "https://www.qcc.com"
+    delay_between_actions_s: [1.5, 3.5]
+    delay_between_tabs_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 3
+    selectors:
+      search_input: "#searchKey"
+      search_button: "button[type='submit']"
+      search_result_list: ".search-result-list .company-item"
+      search_result_first_link: ".search-result-list .company-item a"
+      company_name_in_result: ".company-name, .name a, [class*='companyName']"
+      # 工商信息
+      base_info_section: "[class*='baseInfo'], [class*='basic-info'], .company-info"
+      base_info_rows: "table tr, .row, [class*='infoRow']"
+      # 标签导航
+      tab_shareholders: "text=股东信息"
+      tab_risk: "text=风险信息"
+      tab_cases: "text=司法案件"
+      tab_final_closure: "text=终本案件"
+      tab_bankruptcy: "text=破产信息"
+      tab_changes: "text=变更记录"
+      # 股东表格
+      shareholder_table: "table"
+      shareholder_rows: "tbody tr"
+      # 风险信息区域
+      risk_summary: "[class*='riskSummary'], [class*='risk-summary']"
+      # 案件列表
+      case_list: "[class*='caseList']"
+      case_rows: "[class*='caseItem'], [class*='case-item'], tr"
+      # 分页
+      next_page: "[class*='pagination'] .next, button:has-text('下一页'), .next-page"
+    captcha_indicators:
+      - "iframe[src*='geetest']"
+      - "#nc_1_n1z"
+      - ".yidun_modal"
+      - ".geetest_panel"
+      - "text=验证码"
+      - "text=滑块验证"
+      - ".captcha"
+
+  tianyancha:
+    name: "天眼查"
+    url: "https://www.tianyancha.com"
+    profile_dir: "browser_profiles/tianyancha"
+    requires_login: true
+    login_indicator: ".login-btn, .header-login"
+    login_url: "https://www.tianyancha.com"
+    delay_between_actions_s: [1.5, 3.5]
+    delay_between_tabs_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 3
+    selectors:
+      search_input: "#header-company-search"
+      search_button: ".search-btn"
+      search_result_list: ".search-result-list .search-result-item"
+      company_link: ".company-name a, .name a"
+      base_info_section: ".company-info, .base-info"
+      base_info_rows: "table tr, .info-row"
+      tab_shareholders: "text=股东信息"
+      tab_risk: "text=风险信息"
+      tab_cases: "text=司法案件"
+      shareholder_table: ".shareholder-table, table"
+      shareholder_rows: "tbody tr"
+      risk_summary: ".risk-summary"
+      case_list: ".case-list"
+      case_rows: ".case-item, tr"
+      next_page: ".pagination .next"
+    captcha_indicators:
+      - "iframe[src*='geetest']"
+      - ".yidun"
+      - ".captcha"
+      - "text=验证码"
+
+  qixin:
+    name: "启信宝"
+    url: "https://www.qixin.com"
+    profile_dir: "browser_profiles/qixin"
+    requires_login: true
+    login_indicator: ".login-btn, .header-login"
+    login_url: "https://www.qixin.com"
+    delay_between_actions_s: [1.5, 3.5]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+      company_link: ".company-name a"
+      base_info_section: ".company-info"
+      base_info_rows: "table tr"
+    captcha_indicators:
+      - "iframe[src*='geetest']"
+      - ".captcha"
+      - "text=验证码"
+
+  gsxt:
+    name: "国家企业信用信息公示系统"
+    url: "https://www.gsxt.gov.cn"
+    profile_dir: null
+    requires_login: false
+    login_indicator: null
+    delay_between_actions_s: [3.0, 6.0]
+    timeout_s: 60
+    max_retries: 2
+    selectors:
+      search_input: "#keyword"
+      search_button: "#btn_query"
+      result_list: ".search-result-list"
+      company_link: "a.search_list_item"
+      base_info_section: ".base-info, .gs-info"
+      base_info_rows: "table tr, .info-row"
+    captcha_indicators:
+      - "#captcha"
+      - "input[name='captcha']"
+      - "text=验证码"
+      - "img[src*='captcha']"
+
+  # ═══════════════════════════════════════════════════════════
+  # 法院/司法网站
+  # ═══════════════════════════════════════════════════════════
+
+  wenshu:
+    name: "中国裁判文书网"
+    url: "https://wenshu.court.gov.cn"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [3.0, 6.0]
+    timeout_s: 45
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索'], #searchKey"
+      search_button: "button[type='submit'], .search-btn"
+      result_list: ".search-result, .result-list"
+      case_rows: ".case-item, .result-item, tr"
+      case_number: ".case-number, .ah"
+      case_title: ".case-title, .title"
+      court_name: ".court-name, .court"
+      judgment_date: ".judgment-date, .date"
+      next_page: ".next, .pagination-next"
+    captcha_indicators:
+      - "#captcha"
+      - "text=验证码"
+      - "img[src*='captcha']"
+
+  pkulaw:
+    name: "北大法宝"
+    url: "https://www.pkulaw.com"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索'], #searchKey"
+      search_button: "button[type='submit']"
+      result_list: ".result-list"
+      case_rows: ".case-item"
+      next_page: ".next-page"
+
+  itslaw:
+    name: "无讼案例"
+    url: "https://www.itslaw.com/home"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  # ═══════════════════════════════════════════════════════════
+  # 执行/破产网站
+  # ═══════════════════════════════════════════════════════════
+
+  zxgk:
+    name: "中国执行信息公开网"
+    url: "https://zxgk.court.gov.cn"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [3.0, 6.0]
+    timeout_s: 45
+    max_retries: 3
+    selectors:
+      search_input: "input[placeholder*='搜索'], #searchKey, input[name*='search']"
+      search_button: "button[type='submit'], .search-btn"
+      result_list: ".result-list, .search-result"
+      result_rows: ".result-item, tr"
+      # 被执行人
+      execution_party: ".party, .executed-person"
+      case_number: ".case-number, .ah"
+      court_name: ".court, .execution-court"
+      filing_date: ".filing-date, .date"
+      execution_amount: ".execution-amount, .amount"
+      # 失信
+      dishonesty_list: ".dishonesty-list"
+      next_page: ".next, .pagination-next"
+    captcha_indicators:
+      - "#captcha"
+      - "text=验证码"
+      - "img[src*='captcha']"
+
+  pccz:
+    name: "全国企业破产重整案件信息网"
+    url: "https://pccz.court.gov.cn/pcajxxw/index/xxwsy"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [3.0, 5.0]
+    timeout_s: 45
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索'], #searchKey"
+      search_button: "button[type='submit']"
+      result_list: ".result-list"
+      result_rows: ".result-item, tr"
+      case_number: ".case-number"
+      case_type: ".case-type"
+      court_name: ".court"
+      filing_date: ".date"
+    captcha_indicators:
+      - "#captcha"
+      - "text=验证码"
+
+  rmfygg:
+    name: "人民法院公告网"
+    url: "https://rmfygg.court.gov.cn"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  # ═══════════════════════════════════════════════════════════
+  # 拍卖/资产网站
+  # ═══════════════════════════════════════════════════════════
+
+  ali_auction:
+    name: "阿里资产"
+    url: "https://sf.taobao.com"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 5.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索'], #searchKey"
+      search_button: "button[type='submit']"
+      auction_list: ".auction-list"
+      auction_item: ".auction-item"
+      property_name: ".item-title, .title"
+      appraisal_value: ".appraisal-value, .appraisal"
+      starting_price: ".starting-price, .price"
+      property_area: ".area"
+      auction_status: ".status"
+      next_page: ".next"
+
+  jd_auction:
+    name: "京东资产"
+    url: "https://auction.jd.com/sifa.html"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 5.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索'], #searchKey"
+      search_button: "button[type='submit']"
+      auction_list: ".auction-list"
+      auction_item: ".auction-item"
+
+  rmfy_asset:
+    name: "人民法院诉讼资产网"
+    url: "https://www.rmfysszc.gov.cn"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 5.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  # ═══════════════════════════════════════════════════════════
+  # AMC 资产管理公司
+  # ═══════════════════════════════════════════════════════════
+
+  coamc:
+    name: "东方资产"
+    url: "https://www.coamc.com.cn"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  gwamcc:
+    name: "长城资产"
+    url: "https://www.gwamcc.com"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  cinda:
+    name: "信达资产"
+    url: "https://www.cinda.com.cn/home/pc/cn/xdjt/index.shtml"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  famc:
+    name: "中信金融资产"
+    url: "https://www.famc.citic"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  # ═══════════════════════════════════════════════════════════
+  # 其他补充网站
+  # ═══════════════════════════════════════════════════════════
+
+  zhongdeng:
+    name: "动产融资统一登记公示系统"
+    url: "https://www.zhongdengwang.org.cn"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [3.0, 6.0]
+    timeout_s: 45
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  sotcbb:
+    name: "深圳联合产权交易所"
+    url: "https://www.sotcbb.com"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  csuaee:
+    name: "南方联合产权交易中心"
+    url: "https://www.csuaee.com.cn/home.html"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+    selectors:
+      search_input: "input[placeholder*='搜索']"
+      search_button: "button[type='submit']"
+
+  szpgzx:
+    name: "房产评估价格查询系统"
+    url: "https://www.szpgzx.com/pgjcxApp/cx.jsp"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+
+  hnuee:
+    name: "豫交易"
+    url: "https://hnuee.com/client/#/index"
+    profile_dir: null
+    requires_login: false
+    delay_between_actions_s: [2.0, 4.0]
+    timeout_s: 30
+    max_retries: 2
+
+# ═══════════════════════════════════════════════════════════
+# 全局设置
+# ═══════════════════════════════════════════════════════════
+
+global:
+  anti_bot:
+    locale: "zh-CN"
+    timezone: "Asia/Shanghai"
+    viewport:
+      width: 1920
+      height: 1080
+    user_agent_rotation: false  # 使用持久化 profile 时不建议轮换 UA
+    stealth_scripts:
+      - |
+        // 覆盖 navigator.webdriver
+        Object.defineProperty(navigator, 'webdriver', { get: () => false });
+      - |
+        // 覆盖 chrome.runtime
+        window.chrome = { runtime: {} };
+      - |
+        // 覆盖权限查询
+        const originalQuery = window.navigator.permissions.query;
+        window.navigator.permissions.query = (parameters) => (
+          parameters.name === 'notifications' ?
+            Promise.resolve({state: Notification.permission}) :
+            originalQuery(parameters)
+        );
+      - |
+        // 覆盖 plugins 数组
+        Object.defineProperty(navigator, 'plugins', {
+          get: () => [1, 2, 3, 4, 5]
+        });
+      - |
+        // 覆盖 languages
+        Object.defineProperty(navigator, 'languages', {
+          get: () => ['zh-CN', 'zh', 'en']
+        });
+
+  concurrency:
+    max_parallel_contexts: 3
+    tier_delay_s: 5.0  # 各 tier 之间的延迟

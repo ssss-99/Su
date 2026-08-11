@@ -1,0 +1,24 @@
+# Browser profiles (contain cookies, sessions!)
+browser_profiles/
+
+# Output files
+output/
+
+# Logs
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+.codex
+.claude
